@@ -1,145 +1,194 @@
 {
-  "version": "0.5.0",
+  "version": "0.5.2",
   "components": [
     {
       "name": "Button",
       "coverage": "S/M/L; primary, secondary, ghost, danger; default, hover, focus, disabled, loading",
       "html": "prototype",
-      "react": "planned",
+      "react": "implemented",
       "figma": "initial-spec"
     },
     {
       "name": "Input",
-      "coverage": "M; default, focus, required, invalid, disabled",
+      "coverage": "S/M/L; default, focus, required, invalid, disabled",
       "html": "prototype",
-      "react": "planned",
+      "react": "implemented",
       "figma": "initial-spec"
     },
     {
       "name": "Textarea",
       "coverage": "M; resize vertically",
       "html": "prototype",
-      "react": "planned",
+      "react": "implemented",
       "figma": "initial-spec"
     },
     {
       "name": "Checkbox",
       "coverage": "20px; checked, unchecked, disabled, focus",
       "html": "prototype",
-      "react": "planned",
+      "react": "implemented",
       "figma": "initial-spec"
     },
     {
       "name": "Radio",
       "coverage": "20px; selected, unselected, disabled, focus",
       "html": "prototype",
-      "react": "planned",
+      "react": "implemented",
       "figma": "initial-spec"
     },
     {
       "name": "Switch",
       "coverage": "44x26; on, off, disabled, focus",
       "html": "prototype",
-      "react": "planned",
+      "react": "implemented",
       "figma": "initial-spec"
     },
     {
       "name": "Select",
-      "coverage": "M; closed, open, selected, disabled option, invalid, keyboard",
+      "coverage": "S/M/L; closed, open, selected, disabled option, invalid, keyboard",
       "html": "prototype",
-      "react": "planned",
+      "react": "implemented",
       "figma": "initial-spec"
     },
     {
       "name": "Badge",
       "coverage": "status or information, 12px label",
       "html": "prototype",
-      "react": "planned",
+      "react": "implemented",
       "figma": "initial-spec"
     },
     {
       "name": "Alert",
       "coverage": "success, warning, error, information",
       "html": "prototype",
-      "react": "planned",
+      "react": "implemented",
       "figma": "initial-spec"
     },
     {
       "name": "Tabs",
       "coverage": "selected, unselected, keyboard",
       "html": "prototype",
-      "react": "planned",
+      "react": "implemented",
       "figma": "initial-spec"
     },
     {
       "name": "Dialog",
       "coverage": "open, closed, dismiss, focus return",
       "html": "prototype",
-      "react": "planned",
+      "react": "implemented",
       "figma": "initial-spec"
     },
     {
       "name": "Toast",
       "coverage": "non-blocking message",
       "html": "prototype",
-      "react": "planned",
+      "react": "implemented",
       "figma": "initial-spec"
     },
     {
       "name": "Progress",
-      "coverage": "determinate, textual value",
+      "coverage": "determinate or indeterminate, optional textual value",
       "html": "prototype",
-      "react": "planned",
+      "react": "implemented",
       "figma": "initial-spec"
     },
     {
       "name": "Skeleton",
       "coverage": "static loading placeholder",
       "html": "prototype",
-      "react": "planned",
+      "react": "implemented",
       "figma": "initial-spec"
     },
     {
       "name": "Accordion",
       "coverage": "expanded, collapsed",
       "html": "prototype",
-      "react": "planned",
+      "react": "implemented",
       "figma": "initial-spec"
     },
     {
       "name": "Pagination",
       "coverage": "previous/next, boundaries",
       "html": "prototype",
-      "react": "planned",
+      "react": "implemented",
       "figma": "initial-spec"
     },
     {
       "name": "Card",
       "coverage": "content surface; optional elevation",
       "html": "prototype",
-      "react": "planned",
+      "react": "implemented",
       "figma": "initial-spec"
     },
     {
       "name": "Table",
       "coverage": "numeric alignment, headers, empty result",
       "html": "prototype",
-      "react": "planned",
+      "react": "implemented",
       "figma": "initial-spec"
     },
     {
       "name": "Metric",
       "coverage": "salary, people, flow highlights",
       "html": "prototype",
-      "react": "planned",
+      "react": "implemented",
       "figma": "initial-spec"
     },
     {
       "name": "MetricPanel",
       "coverage": "cards or unified; S/M/L is not required",
       "html": "prototype",
-      "react": "planned",
+      "react": "implemented",
       "figma": "initial-spec"
+    },
+    {
+      "name": "TableContainer",
+      "coverage": "horizontal scrolling, optional keyboard focus and region name",
+      "html": "prototype",
+      "react": "implemented",
+      "figma": "unverified"
+    },
+    {
+      "name": "Navigation",
+      "coverage": "S/M/L; scrollable set of ordinary page links",
+      "html": "prototype",
+      "react": "implemented",
+      "figma": "unverified"
+    },
+    {
+      "name": "NavigationLink",
+      "coverage": "current page, optional icon and router adapter",
+      "html": "prototype",
+      "react": "implemented",
+      "figma": "unverified"
+    },
+    {
+      "name": "DataHighlight",
+      "coverage": "S/M/L; tone, unit, secondary value, missing data",
+      "html": "prototype",
+      "react": "implemented",
+      "figma": "unverified"
+    },
+    {
+      "name": "HighlightPanel",
+      "coverage": "surface with accent border",
+      "html": "prototype",
+      "react": "implemented",
+      "figma": "unverified"
+    },
+    {
+      "name": "DataPanel",
+      "coverage": "S/M/L; six subtle palette backgrounds",
+      "html": "prototype",
+      "react": "implemented",
+      "figma": "unverified"
+    },
+    {
+      "name": "DataBadge",
+      "coverage": "S/M/L; six tint backgrounds, optional label",
+      "html": "prototype",
+      "react": "implemented",
+      "figma": "unverified"
     }
   ],
   "patterns": [
@@ -150,5 +199,5 @@
     "SettingsForm",
     "EmptyState"
   ],
-  "note": "v0.5.0 provides shared CSS and React components, Navigation/NavigationLink, DataHighlight/HighlightPanel, and a named color palette with a canvas chart theme adapter."
+  "note": "Public React exports are listed individually. Patterns are examples, not additional exports. Canvas chart theme helpers are provided separately by @ersione/design-system/charts."
 }

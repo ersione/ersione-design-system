@@ -1,22 +1,22 @@
-# Ersione Design System v0.5.1
+# Ersione Design System v0.5.2
 
 <img src="assets/favicon.svg" alt="Ersione 심볼" width="64" height="64">
 
 개인 프로젝트에서 일관된 UI를 만드는 디자인 토큰, 공통 CSS, React 컴포넌트입니다.
 블루·오렌지 브랜드와 라이트·다크 테마를 제공하며, Company Lens와 PogoAtlas의 공통 UI에 사용합니다.
 
-![Version 0.5.1](https://img.shields.io/badge/version-0.5.1-blue)
+![Version 0.5.2](https://img.shields.io/badge/version-0.5.2-blue)
 ![Node.js 20.11 이상](https://img.shields.io/badge/Node.js-%3E%3D20.11-339933)
 ![React 19](https://img.shields.io/badge/React-19-149ECA)
 
-[쇼케이스](https://ersione-design-system.ersione.chatgpt.site/) · [React 데모](https://ersione-design-system.ersione.chatgpt.site/examples/react/) · [컬러 팔레트](https://ersione-design-system.ersione.chatgpt.site/docs/palette.html) · [패키지 문서](docs/PACKAGE.md) · [릴리스](https://github.com/ersione/ersione-design-system/releases/tag/v0.5.1)
+[쇼케이스](https://ersione-design-system.ersione.chatgpt.site/) · [React 데모](https://ersione-design-system.ersione.chatgpt.site/examples/react/) · [컬러 팔레트](https://ersione-design-system.ersione.chatgpt.site/docs/palette.html) · [패키지 문서](docs/PACKAGE.md) · [릴리스](https://github.com/ersione/ersione-design-system/releases)
 
 [주요 기능](#주요-기능) · [설치](#설치) · [사용법](#사용법) · [개발](#개발) · [라이선스와-지원-범위](#라이선스와-지원-범위)
 
 ## 주요 기능
 
 - **브랜드와 테마**: 블루·오렌지 × 라이트·다크의 네 가지 테마와 색상·간격·타이포그래피 토큰.
-- **폼과 기본 UI**: Button, Input, Select, Textarea, Checkbox, Radio, Switch, Badge, Alert, Card, Table, Progress, Skeleton, Accordion, Pagination.
+- **폼과 기본 UI**: Button, Input, Select, Textarea, Checkbox, Radio, Switch, Badge, Alert, Card, Table / TableContainer, Progress, Skeleton, Accordion, Pagination.
 - **탐색과 상호작용**: Navigation / NavigationLink, Tabs, Dialog, Toast. NavigationLink는 `as`로 라우터 링크를 연결할 수 있습니다.
 - **수치와 데이터 표시**: DataHighlight / HighlightPanel, DataPanel / DataBadge, Metric / MetricPanel. 수치·단위·보조 변화율과 관련 지표를 표현합니다.
 - **선택형 팔레트**: blue, teal, orange, purple, rose, gray와 각 tint·subtle. 데이터별 색상 의미는 소비 프로젝트에서 정합니다.
@@ -32,10 +32,10 @@
 
 ## 설치
 
-소비 프로젝트에서 GitHub 릴리스 태그를 지정해 설치합니다.
+소비 프로젝트에서 공개된 GitHub 릴리스 태그나 검증한 커밋 SHA를 지정해 설치합니다. 아래 명령은 v0.5.2 태그가 공개된 뒤 사용할 수 있습니다. 그 전에는 v0.5.2 대신 커밋 SHA를 사용하세요.
 
 ```bash
-npm install github:ersione/ersione-design-system#v0.5.1
+npm install github:ersione/ersione-design-system#v0.5.2
 ```
 
 React 앱에 React가 없다면 `react@19`와 `react-dom@19`도 설치합니다.

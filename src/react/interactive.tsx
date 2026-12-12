@@ -79,7 +79,13 @@ export function Dialog({ open, onOpenChange, heading, description, closeLabel = 
       if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     }} onCancel={event => {
       onCancel?.(event); if (!event.defaultPrevented) { event.preventDefault(); onOpenChange(false); }
-    }} onClose={event => { onClose?.(event); if (open) onOpenChange(false); }}>
+    }} onClose={event => {
+      // close() queues its event. A rapid reopen or StrictMode remount can
+      // already have restored the modal by the time that event is delivered.
+      if (event.currentTarget.open) return;
+      onClose?.(event);
+      if (open && !event.currentTarget.open) onOpenChange(false);
+    }}>
     <div className="eds-dialog__header"><h2 id={`${id}-heading`}>{heading}</h2><Button variant="ghost" size="sm" onClick={() => onOpenChange(false)}>{closeLabel}</Button></div>
     {description != null && <p id={`${id}-description`} className="eds-dialog__description">{description}</p>}
     {children}
