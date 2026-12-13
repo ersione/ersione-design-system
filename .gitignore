@@ -1,13 +1,18 @@
 node_modules/
 *.tgz
+.DS_Store
+*.log
+*.tsbuildinfo
 .env
 .env.*
+!.env.example
 .openai/*.tar*
 .local-archive/
 
 lib/
 examples/company-lens/qa/
 examples/react/app.js
+/coverage/
 test-results/
 playwright-report/
 
