@@ -42,3 +42,10 @@
 - SSR 9개, Chromium 시나리오 14개 통과. 320/390/1280px, 네 테마, 서로 다른 영역/배지 농도와 실제 생성 자산을 확인.
 - 공개 쇼케이스·React 예제·팔레트에 반영했고 Git 태그 v0.5.1과 GitHub CI를 확인.
 - Company Lens 운영 적용은 해당 저장소 docs/design-system.md, PogoAtlas 적용 및 React 전환 검증은 pogo-atlas-web의 README와 docs/react-migration.md에서 관리합니다.
+
+## v0.5.2 Dialog 및 접근성 패치
+
+- 개발 StrictMode의 열린 상태 마운트와 운영 번들의 즉시 다시 열기에서 두 회귀 검사가 수정 전 실패하고 수정 후 통과했습니다. 실제 form method="dialog" 종료 시 콜백은 한 번씩 호출됩니다.
+- 빌드, 정적·대비 검사, Node 테스트 10개, Chromium 158 시나리오 16개 통과. 기본 브라우저 대신 별도 Chromium 실행 파일을 사용했습니다.
+- 390px에서 axe-core로 로컬 쇼케이스, React 예제(라이트·다크 및 열린 Dialog), 팔레트를 검사했습니다. 해당 화면에서 지적된 항목은 0건입니다. 전체 스크린리더·Safari·Firefox 인증을 의미하지 않습니다.
+- 별도 소비 프로젝트에 패키지 파일을 설치해 TypeScript strict, SSR 및 React·차트·스타일·토큰·심볼 진입점을 확인했습니다.

@@ -7,6 +7,9 @@ test('public build exposes live navigation, highlights and palette across four t
   const errors: string[]=[];page.on('pageerror', error=>errors.push(error.message));
   await page.goto('/dist/');
   await expect(page).toHaveTitle(`Ersione Design System v${version}`);
+  await expect(page.getByRole('img', {name: /주간 활동 예시/})).toBeVisible();
+  await expect(page.getByRole('img', {name: '테마 팔레트'})).toBeVisible();
+  await expect(page.locator('.skeleton')).toHaveAttribute('aria-hidden', 'true');
   const demo=page.locator('#shared-components');
   const nav=demo.getByRole('navigation',{name:'공통 메뉴 시연'});
   await nav.getByRole('link',{name:'활동',exact:true}).click();
@@ -48,6 +51,7 @@ test('published React playground and palette assets resolve from dist', async ({
   await page.getByRole('link',{name:'React 컴포넌트 직접 보기'}).click();
   await expect(page).toHaveURL(/\/dist\/examples\/react\/#shared-data$/);
   await expect(page.getByRole('heading',{name:'공통 메뉴 · 하이라이트 · 차트'})).toBeVisible();
+  await expect(page.getByRole('group', {name: '자료 불러오는 중'})).toHaveAttribute('aria-busy', 'true');
   const nav=page.getByRole('navigation',{name:'공통 메뉴 예시'});
   await nav.getByRole('link',{name:'월별 추이'}).click();
   await expect(nav.locator('[aria-current=page]')).toHaveText('월별 추이');

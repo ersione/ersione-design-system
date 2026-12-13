@@ -1,4 +1,4 @@
-# 패키지 사용법 (v0.5.1)
+# 패키지 사용법 (v0.5.2)
 
 ## 공통 원칙
 
@@ -133,7 +133,7 @@ const stop = observeChartTheme(canvas, (theme) => {
 // cleanup: stop();
 ```
 
-## 현재 배경 농도와 수치 조합 (v0.5.1)
+## 현재 배경 농도와 수치 조합 (v0.5.2)
 
 ```tsx
 import { DataPanel, DataBadge, DataHighlight } from '@ersione/design-system/react';

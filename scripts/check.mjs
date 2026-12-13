@@ -6,6 +6,10 @@ const tokens=JSON.parse(fs.readFileSync(path.join(root,'tokens/tokens.json'),'ut
 const lum=hex=>{const rgb=hex.slice(1).match(/../g).map(x=>parseInt(x,16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722};
 const contrast=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
 for(const [name,t] of Object.entries(tokens.themes)){
+ for (const background of ['surface', 'bg']) {
+  const ratio = contrast(t['control-border'], t[background]);
+  if (ratio < 3) throw Error(`${name}: control-border/${background} contrast ${ratio.toFixed(2)}`);
+ }
  for (const color of ['blue','teal','orange','purple','rose','gray']) {
   for (const background of ['surface', `palette-${color}-tint`, `palette-${color}-subtle`]) {
    const ratio = contrast(t[`palette-${color}`], t[background]);
@@ -20,6 +24,7 @@ for(const [name,t] of Object.entries(tokens.themes)){
  }
 }
 const packageInfo=JSON.parse(fs.readFileSync(path.join(root,'package.json'),'utf8'));
+if (tokens.version !== packageInfo.version) throw Error('Token version does not match package.json');
 const readme=fs.readFileSync(path.join(root,'README.md'),'utf8');
 if (!readme.startsWith(`# Ersione Design System v${packageInfo.version}\n`)) throw Error('README version does not match package.json');
 const html=fs.readFileSync(path.join(root,'dist/index.html'),'utf8');

@@ -1,8 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import * as components from '@ersione/design-system/react';
 import { createElement as h } from 'react';
 import { renderToStaticMarkup as render } from 'react-dom/server';
 import { DataPanel, DataBadge, Navigation, NavigationLink, DataHighlight, HighlightPanel, Button, Input, Select, Badge, Metric, MetricPanel, Table, TableContainer, Checkbox, Radio, Switch, Textarea, Alert, Card, Progress, Skeleton, Accordion, Pagination, Tabs, Toast } from '../lib/react/index.js';
+
+test('the distributed catalog matches the public React entry point', () => {
+  const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+  const catalog = JSON.parse(readFileSync(new URL('../docs/components.json', import.meta.url), 'utf8'));
+  assert.equal(catalog.version, pkg.version);
+  assert.deepEqual(catalog.components.map(item => item.name).sort(), Object.keys(components).sort());
+  for (const item of catalog.components) assert.equal(item.react, 'implemented', item.name);
+});
 
 test('buttons avoid accidental form submission and block submissions while loading', () => {
   assert.match(render(h(Button, null, 'Save')), /type="button"/);
